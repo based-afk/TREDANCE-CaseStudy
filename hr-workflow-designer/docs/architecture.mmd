@@ -1,0 +1,24 @@
+flowchart LR
+    A[Sidebar and Toolbar] --> B[Workflow Canvas]
+    B --> C[Config Panel]
+    A --> C
+
+    B <--> S[Zustand Store]
+    C <--> S
+    A <--> S
+
+    S --> V[Validation Utils]
+    S --> L[Layout Utils]
+    S --> API[Mock API Layer]
+
+    API --> SIM[Simulation Engine]
+    SIM --> SB[Sandbox Panel]
+
+    subgraph Node System
+        N1[Node Renderers]
+        N2[Node Forms]
+    end
+
+    B --> N1
+    C --> N2
+    N1 <--> N2
